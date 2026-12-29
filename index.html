@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Atlas, Biblioteca de Descobertas</title>
+<meta name="description" content="Descubra temas, monte sua própria faculdade e guarde o que aprendeu.">
+<meta name="theme-color" content="#ece3d6">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav" aria-label="Principal"></nav>
+<main id="tela" tabindex="-1"></main>
+<div id="cronometro" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="aviso" role="status" popover="manual"></div>
+<noscript>Este app precisa de JavaScript para funcionar.</noscript>
+<script src="flores.js"></script>
+<script src="dados.js"></script>
+<script src="acervo.js"></script>
+<script src="app.js"></script>
+<script src="descobrir.js"></script>
+<script src="inicio.js"></script>
+</body>
+</html>
