@@ -27,6 +27,7 @@ function desenhar() {
   else h = T.inicio();
   tela.innerHTML = h; document.title = nome === 'Bibliotheca' ? 'Bibliotheca Artium et Scientiae' : `${nome} · Bibliotheca`;
   const env = a === 'r' ? reg(b)?.environment : a === 'ficha' ? 'atlas' : a;
+  document.body.classList.toggle('azul', env === 'atlas'); $('meta[name=theme-color]').content = env === 'atlas' ? '#0b1630' : '#624e2d';
   $$('[data-mundo]').forEach(x => x.toggleAttribute('data-aqui', x.dataset.mundo === (DEP[env] ? env : a === '' ? 'inicio' : '')));
   const c = $('.capitulos [aria-current]'); if (c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.clientWidth / 2 + c.clientWidth / 2;
   const i = $('#instalar'); if (i) i.hidden = !instalar;

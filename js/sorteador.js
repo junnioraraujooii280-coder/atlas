@@ -31,10 +31,10 @@ export function possiveis() {
 export const renovar = () => { R.opcoes = embaralhar(possiveis()).slice(0, 10); R.res = null; };
 const P = (r, g) => [r * Math.sin(g * Math.PI / 180), -r * Math.cos(g * Math.PI / 180)].map(v => v.toFixed(2)).join(' ');
 const curto = t => { if (t.length <= 20) return t; const p = t.slice(0, 19).replace(/[\s,]+\S*$/, '').replace(/([\s,]+(e|a|o|as|os|de|da|do|das|dos|em|que|é|uma?))+$/i, ''); return (p.length > 10 ? p : t.slice(0, 18).trim()) + '…'; };
-const TOM = ['#5a1e20', '#624e2d', '#2b1d1c'];
+const TOM = ['var(--roda1)', 'var(--roda2)', 'var(--uva)'];
 function roda() {
   const l = R.opcoes, n = l.length, p = 360 / n;
-  const fatia = i => n === 1 ? `<circle r="98" fill="${TOM[0]}"/>` : `<path d="M0 0L${P(98, i * p - p / 2)}A98 98 0 ${p > 180 ? 1 : 0} 1 ${P(98, i * p + p / 2)}Z" fill="${TOM[n % 2 && i === n - 1 ? 2 : i % 2]}"/>`;
+  const fatia = i => n === 1 ? `<circle r="98" style="fill:${TOM[0]}"/>` : `<path d="M0 0L${P(98, i * p - p / 2)}A98 98 0 ${p > 180 ? 1 : 0} 1 ${P(98, i * p + p / 2)}Z" style="fill:${TOM[n % 2 && i === n - 1 ? 2 : i % 2]}"/>`;
   return `<div class="roda"><svg id="disco" viewBox="-104 -104 208 208" aria-hidden="true" style="transform:rotate(${R.giro}deg)">${l.map((_, i) => fatia(i)).join('')}${l.map((x, i) => `<text transform="rotate(${i * p - 90}) translate(90 0)" text-anchor="end" dominant-baseline="middle">${esc(curto(x.title))}</text>`).join('')}</svg><svg class="aro" viewBox="-104 -104 208 208" aria-hidden="true"><circle r="98.5"/><circle r="102" class="fino"/><path class="ponteiro" d="M-7 -104H7L0 -92Z"/></svg><button class="girar" data-a="girar"${R.girando ? ' disabled' : ''}>Girar</button></div>`;
 }
 const cartao = x => `<article class="sorteado"><small>${esc([x.area || x.type, x.difficulty, x.min && x.min + ' min'].filter(Boolean).join(' · '))}</small><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.question ? `<p class="meta">${esc(x.question)}</p>` : ''}<div class="botoes">${x.desafio ? `<button class="botao claro" data-a="desafio" data-x="${x.desafio}">Resolver</button>` : `<a class="botao claro" href="${esc(x.href)}">Abrir</a>`}${x.ficha ? `<button class="botao vazado" data-a="explorar" data-x="${x.ficha}" aria-pressed="${explorada({ title: x.title })}">${explorada({ title: x.title }) ? 'Explorada' : 'Marcar como explorada'}</button>` : ''}</div></article>`;

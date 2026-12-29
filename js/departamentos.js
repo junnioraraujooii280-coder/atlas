@@ -23,18 +23,18 @@ export const DEP = {
     arquivo: { nome: 'Arquivo e retrospectivas', curto: 'Arquivo', foto: 'couro', desc: 'O que cada mês guardou, e a lixeira para recuperar o que saiu.' }
   },
   atlas: {
-    gabinete: { nome: 'Gabinete', foto: 'barroco', pos: '50% 60%', desc: 'Entre pelas galerias e escolha o caminho que despertar curiosidade.' },
-    sorteador: { nome: 'Sorteador', foto: 'celeste', pos: '50% 55%', desc: 'Dezoito modalidades para descobrir sem impor uma sequência.' },
-    descobertas: { nome: 'Descobertas', foto: 'estante', desc: 'Um acervo organizado por vinte áreas do conhecimento.', novo: 'Nova descoberta', areas: 1, campos: 'foto', ficha: 1, tipos: ['Conceito', 'Pensador', 'Descoberta', 'História', 'Mito', 'Livro', 'Obra cultural', 'Pergunta investigativa', 'Desafio'] },
-    jornadas: { nome: 'Jornadas', foto: 'zodiaco', pos: '70% 40%', desc: 'Percursos próprios, pausáveis e de ritmo livre.', novo: 'Nova jornada', areas: 1, campos: 'passos', ficha: 1, tipos: ['Trilha de aprendizagem'] },
-    laboratorio: { nome: 'Laboratório', foto: 'celeste', pos: '50% 0%', desc: 'Investigação, expressão e besteirol.' },
-    caderno: { nome: 'Caderno', foto: 'carta', desc: 'Anotações, pesquisas, reflexões e conexões.', novo: 'Nova anotação', cats: ['Ideia', 'Anotação', 'Pesquisa', 'Reflexão', 'Citação', 'Pergunta'], campos: 'data foto' },
-    vocabulario: { nome: 'Vocabulário', foto: 'manuscrito', desc: 'Sua coleção de palavras e expressões.', novo: 'Nova palavra', cats: ['Palavra', 'Expressão', 'Estrangeira'], campos: '', rotTitulo: 'Palavra', rotCorpo: 'Significado', extra: [['sinonimos', 'Sinônimos'], ['exemplo', 'Exemplo de uso']], letras: 1 },
-    estante: { nome: 'Estante', foto: 'couro', desc: 'Livros, filmes, documentários, cursos e outros materiais.', novo: 'Novo item', campos: 'foto', ficha: 1, extra: [['autor', 'Autoria']], tipos: ['Livro', 'Filme', 'Documentário', 'Obra cultural', 'Artigo', 'Curso', 'Podcast'] },
-    revisoes: { nome: 'Revisões', foto: 'livros', desc: 'Retome palavras, favoritos e o que marcou para revisitar.' },
-    calendario: { nome: 'Calendário', foto: 'zodiaco', pos: '70% 40%', desc: 'Uma visão integrada dos registros datados.' },
-    glossario: { nome: 'Glossário', foto: 'carta', desc: 'Conceitos, definições e relações entre ideias.', novo: 'Novo conceito', areas: 1, campos: '', rotTitulo: 'Conceito', rotCorpo: 'Definição', extra: [['contexto', 'Contexto ou autoria']], letras: 1 },
-    ajuda: { nome: 'Como usar', foto: 'barroco', pos: '50% 20%', desc: 'O que existe em cada canto da Bibliotheca.' }
+    gabinete: { nome: 'Gabinete', foto: 'barroco-azul', pos: '50% 60%', desc: 'Entre pelas galerias e escolha o caminho que despertar curiosidade.' },
+    sorteador: { nome: 'Sorteador', foto: 'celeste-azul', pos: '50% 55%', desc: 'Dezoito modalidades para descobrir sem impor uma sequência.' },
+    descobertas: { nome: 'Descobertas', foto: 'estante-azul', desc: 'Um acervo organizado por vinte áreas do conhecimento.', novo: 'Nova descoberta', areas: 1, campos: 'foto', ficha: 1, tipos: ['Conceito', 'Pensador', 'Descoberta', 'História', 'Mito', 'Livro', 'Obra cultural', 'Pergunta investigativa', 'Desafio'] },
+    jornadas: { nome: 'Jornadas', foto: 'zodiaco-azul', pos: '70% 40%', desc: 'Percursos próprios, pausáveis e de ritmo livre.', novo: 'Nova jornada', areas: 1, campos: 'passos', ficha: 1, tipos: ['Trilha de aprendizagem'] },
+    laboratorio: { nome: 'Laboratório', foto: 'celeste-azul', pos: '50% 0%', desc: 'Investigação, expressão e besteirol.' },
+    caderno: { nome: 'Caderno', foto: 'carta-azul', desc: 'Anotações, pesquisas, reflexões e conexões.', novo: 'Nova anotação', cats: ['Ideia', 'Anotação', 'Pesquisa', 'Reflexão', 'Citação', 'Pergunta'], campos: 'data foto' },
+    vocabulario: { nome: 'Vocabulário', foto: 'carta-azul', pos: '0% 100%', desc: 'Sua coleção de palavras e expressões.', novo: 'Nova palavra', cats: ['Palavra', 'Expressão', 'Estrangeira'], campos: '', rotTitulo: 'Palavra', rotCorpo: 'Significado', extra: [['sinonimos', 'Sinônimos'], ['exemplo', 'Exemplo de uso']], letras: 1 },
+    estante: { nome: 'Estante', foto: 'estante-azul', pos: '100% 100%', desc: 'Livros, filmes, documentários, cursos e outros materiais.', novo: 'Novo item', campos: 'foto', ficha: 1, extra: [['autor', 'Autoria']], tipos: ['Livro', 'Filme', 'Documentário', 'Obra cultural', 'Artigo', 'Curso', 'Podcast'] },
+    revisoes: { nome: 'Revisões', foto: 'barroco-azul', pos: '0% 100%', desc: 'Retome palavras, favoritos e o que marcou para revisitar.' },
+    calendario: { nome: 'Calendário', foto: 'zodiaco-azul', pos: '70% 40%', desc: 'Uma visão integrada dos registros datados.' },
+    glossario: { nome: 'Glossário', foto: 'carta-azul', desc: 'Conceitos, definições e relações entre ideias.', novo: 'Novo conceito', areas: 1, campos: '', rotTitulo: 'Conceito', rotCorpo: 'Definição', extra: [['contexto', 'Contexto ou autoria']], letras: 1 },
+    ajuda: { nome: 'Como usar', foto: 'barroco-azul', pos: '50% 20%', desc: 'O que existe em cada canto da Bibliotheca.' }
   },
   central: {
     calendario: { nome: 'Calendário universal', curto: 'Calendário', foto: 'zodiaco', pos: '70% 40%', desc: 'Tudo que tem data, dos dois volumes.' },
