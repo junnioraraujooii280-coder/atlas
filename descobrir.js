@@ -170,18 +170,29 @@ Object.assign(acoes, {
     if (R.girando) return;
     escolher(); salvar();
     if (R.msg) { $('#resultado').innerHTML = resultado(); return; }
-    const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, alvo = R.res.l ? florDe(R.res.l[0].a) : Math.floor(Math.random() * 8);
-    const de = R.giro, atual = ((de % 360) + 360) % 360, tempo = calmo ? 1200 : 2800;
-    R.giro += 360 * (calmo ? 1 : 4) + ((360 - alvo * 45 - atual) % 360 + 360) % 360 + Math.round(Math.random() * 24 - 12);
+    /* seis voltas com atrito: começa rápida e perde força até parar */
+    const alvo = R.res.l ? florDe(R.res.l[0].a) : Math.floor(Math.random() * 8), de = R.giro, atual = ((de % 360) + 360) % 360, tempo = 6000;
+    R.giro += 360 * 6 + ((360 - alvo * 45 - atual) % 360 + 360) % 360 + Math.round(Math.random() * 30 - 15);
     R.girando = true; $('#resultado').innerHTML = '';
-    const b = $('[data-a=girar]'), d = $('#disco'); b.disabled = true; b.textContent = '...';
-    d.style.transform = `rotate(${R.giro}deg)`;
-    d.animate?.([{ transform: `rotate(${de}deg)` }, { transform: `rotate(${R.giro}deg)` }], { duration: tempo, easing: 'cubic-bezier(.15,.75,.15,1)' });
+    const b = $('[data-a=girar]'), d = $('#disco'), seta = $('.roda .seta'); b.disabled = true; b.textContent = '...';
+    const ate = R.giro, onde = t => de + (ate - de) * (1 - (1 - t) ** 2.6);
+    d.style.transform = `rotate(${ate}deg)`;
+    if (d.animate) {
+      const giro = d.animate(Array.from({ length: 61 }, (_, i) => ({ transform: `rotate(${onde(i / 60)}deg)` })), { duration: tempo });
+      let casa = Math.floor((de + 22.5) / 45);
+      const bater = () => {
+        const p = giro.effect.getComputedTiming().progress; if (p === null || !d.isConnected) return;
+        const c = Math.floor((onde(p) + 22.5) / 45);
+        if (c !== casa) { casa = c; seta.animate([{ transform: 'rotate(-20deg)' }, { transform: 'rotate(0)' }], { duration: 180, easing: 'ease-out' }); }
+        requestAnimationFrame(bater);
+      };
+      requestAnimationFrame(bater);
+    }
     setTimeout(() => {
       R.girando = false; const c = $('#resultado'), bt = $('[data-a=girar]'); if (!c) return;
       c.innerHTML = resultado(); bt.disabled = false; bt.textContent = 'Girar';
-      c.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'nearest' });
-    }, tempo + 50);
+      c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, tempo + 250);
   },
   pista(d) { PISTAS[d.x] = (PISTAS[d.x] || 0) + 1; desenhar(); },
   solucao(d) { SOLUCAO[d.x] = 1; desenhar(); },

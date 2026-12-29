@@ -1,7 +1,7 @@
 'use strict';
 /* Atlas: tudo fica salvo só neste aparelho (IndexedDB). */
 
-const CORES = ['#ebc6c8', '#c3d1e4', '#d3c6e2', '#c9d5b6', '#f0dc95', '#f0c7ad', '#bfd9d6', '#e3a69d'];
+const CORES = ['#7a4350', '#43536b', '#5b4a6b', '#515b40', '#6b552c', '#7a4c34', '#3c5f5c', '#7d363b'];
 const DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
 const TIPOS = ['Tarefa', 'Descoberta', 'Livro', 'Vídeo', 'Filme', 'Artigo', 'Curso', 'Exercício'];
 const CONCEITOS = ['Excelente', 'Muito bem', 'No caminho', 'Volto depois'];
@@ -279,9 +279,9 @@ const faixa = new Image(); faixa.src = 'imagens/faixa.webp';
 const pintarDiploma = d => {
   const c = document.createElement('canvas'); c.width = 1600; c.height = 1130;
   const x = c.getContext('2d'), sf = 'Playfair,Georgia,serif', ss = 'Outfit,sans-serif', tx = (t, y, tam, f = sf, larg = 1280) => { x.font = `${tam}px ${f}`; while (x.measureText(t).width > larg && tam > 18) x.font = `${--tam}px ${f}`; x.fillText(t, 800, y); };
-  x.fillStyle = '#f7f1e7'; x.fillRect(0, 0, 1600, 1130);
+  x.fillStyle = '#f2ebdd'; x.fillRect(0, 0, 1600, 1130);
   if (faixa.complete && faixa.naturalWidth) { const h = faixa.naturalWidth * 190 / 1520; x.drawImage(faixa, 0, faixa.naturalHeight * .3, faixa.naturalWidth, h, 40, 40, 1520, 190); }
-  x.strokeStyle = '#a08f76'; x.lineWidth = 2; x.strokeRect(28, 28, 1544, 1074); x.strokeRect(40, 40, 1520, 1050);
+  x.strokeStyle = '#96734e'; x.lineWidth = 2; x.strokeRect(28, 28, 1544, 1074); x.strokeRect(40, 40, 1520, 1050);
   x.fillStyle = '#2f2d21'; x.textAlign = 'center';
   tx(S.perfil.faculdade, 300, 40); tx('Diploma', 420, 120); tx('Certificamos que', 490, 28, ss); tx(S.perfil.nome, 595, 124, `Allura,${sf}`);
   tx(`concluiu ${d.nome}, com ${horas(d.total)} de estudo dedicado a`, 688, 28, ss);
@@ -289,8 +289,8 @@ const pintarDiploma = d => {
   x.font = `italic 38px ${sf}`;
   nomes.forEach((n, i) => { const p = n + (i < nomes.length - 1 ? ', ' : ''); if (x.measureText(linhas.at(-1) + p).width > 1250) linhas.push(''); linhas[linhas.length - 1] += p; });
   linhas.slice(0, 3).forEach((l, i) => x.fillText(i === 2 && linhas.length > 3 ? l.trim() + ' e mais' : l.trim(), 800, 752 + i * 50, 1300));
-  x.save(); x.translate(800, 980); x.scale(2.5, 2.5); x.lineWidth = .5; x.strokeStyle = '#7d5a58';
-  for (let i = 0; i < 8; i++) { const p = new Path2D(Flor.petala(31, 14, 1)); x.fillStyle = i % 2 ? '#e8bcc1' : '#dfa9b2'; x.fill(p); x.stroke(p); x.rotate(Math.PI / 4); }
+  x.save(); x.translate(800, 980); x.scale(2.5, 2.5); x.lineWidth = .5; x.strokeStyle = '#713b49';
+  for (let i = 0; i < 8; i++) { const p = new Path2D(Flor.petala(31, 14, 1)); x.fillStyle = i % 2 ? '#c9959c' : '#a85c69'; x.fill(p); x.stroke(p); x.rotate(Math.PI / 4); }
   x.fillStyle = '#d9a441'; x.beginPath(); x.arc(0, 0, 6.5, 0, 7); x.fill(); x.stroke(); x.restore();
   x.fillStyle = '#2f2d21'; x.font = `25px ${ss}`;
   x.fillText(`${dataCurta(d.inicio)} a ${dataCurta(d.fim)} de ${d.fim.slice(0, 4)}`, 360, 990); x.fillText(`Matrícula ${S.perfil.matricula}`, 1240, 990);
