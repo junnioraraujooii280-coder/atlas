@@ -272,7 +272,15 @@ const pegarFoto = async (arq, lado) => {
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', .82);
 };
-const baixar = (blob, nome) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); };
+/* No app Android quem salva é o próprio celular (plugin Arquivos); no site, o navegador. */
+const APP = !!window.Capacitor?.isNativePlatform?.();
+const baixar = async (blob, nome) => {
+  if (APP) {
+    const dados = await new Promise((ok, erro) => { const l = new FileReader(); l.onload = () => ok(l.result.split(',')[1]); l.onerror = erro; l.readAsDataURL(blob); });
+    try { return (await window.Capacitor.nativePromise('Arquivos', 'salvar', { nome, tipo: blob.type, dados })).salvo; } catch (e) { console.error(e); avisar('Não consegui salvar o arquivo. Tente de novo.'); return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); return true;
+};
 const criarMateria = (nome, cor) => ({ id: id(), nome, cor, professor: '', pausada: false, criada: iso(), sossego: null, conteudos: [], notas: [] });
 
 const faixa = new Image(); faixa.src = 'imagens/faixa.webp';
@@ -367,7 +375,7 @@ const acoes = {
     const p = S.perfil;
     abrir(`<form data-f="perfil">${jan('Editar carteirinha')}<label class="campo">Nome<input name="nome" required maxlength="60" value="${esc(p.nome)}"></label><label class="campo">Faculdade<input name="faculdade" required maxlength="60" value="${esc(p.faculdade)}"></label><label class="campo">Curso<input name="curso" required maxlength="60" value="${esc(p.curso)}"></label><label class="campo">Foto<input type="file" name="foto" accept="image/*"></label><button class="bt pri">Salvar</button></form>`);
   },
-  exportar() { baixar(new Blob([JSON.stringify({ ...S, timer: null })], { type: 'application/json' }), `atlas-${iso()}.json`); avisar('Backup baixado. Guarde em um lugar seguro.'); }
+  async exportar() { if (await baixar(new Blob([JSON.stringify({ ...S, timer: null })], { type: 'application/json' }), `atlas-${iso()}.json`)) avisar('Backup salvo. Guarde em um lugar seguro.'); }
 };
 
 /* ---------- formulários ---------- */
