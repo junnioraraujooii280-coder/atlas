@@ -98,7 +98,7 @@ const resultado = () => {
 };
 const roda = () => {
   const P = (r, g) => [r * Math.sin(g * Math.PI / 180), -r * Math.cos(g * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
-  return `<div class="roda"><svg class="flor" viewBox="-104 -104 208 208" aria-hidden="true"><g id="disco" style="transform:rotate(${R.giro}deg)">${AR.map((a, i) => `<path d="M0 0L${P(97, i * 45 - 22.5)}A97 97 0 0 1 ${P(97, i * 45 + 22.5)}Z" fill="${FLORES[i].fundo}"/><g transform="rotate(${i * 45}) translate(0 -65) scale(.68)">${Flor.cabeca(i, FLORES[i].cor, FLORES[i].miolo, FLORES[i].luz)}</g>`).join('')}</g><circle r="101" fill="none"/><path class="seta" d="M-7 -103H7L0 -88Z"/></svg><button class="bt pri" data-a="girar" ${R.girando ? 'disabled' : ''}>Girar</button></div>`;
+  return `<div class="roda"><svg id="disco" class="flor" viewBox="-104 -104 208 208" aria-hidden="true" style="transform:rotate(${R.giro}deg)">${AR.map((a, i) => `<path d="M0 0L${P(97, i * 45 - 22.5)}A97 97 0 0 1 ${P(97, i * 45 + 22.5)}Z" fill="${FLORES[i].fundo}"/><g transform="rotate(${i * 45}) translate(0 -65) scale(.68)">${Flor.cabeca(i, FLORES[i].cor, FLORES[i].miolo, FLORES[i].luz)}</g>`).join('')}</svg><svg class="flor aro" viewBox="-104 -104 208 208" aria-hidden="true"><circle r="101" fill="none"/><path class="seta" d="M-7 -103H7L0 -88Z"/></svg><button class="bt pri" data-a="girar" ${R.girando ? 'disabled' : ''}>${R.girando ? '...' : 'Girar'}</button></div>`;
 };
 const sel = (nome, l, v, todas, rot) => `<select class="entrada" data-r="${nome}" aria-label="${rot}">${todas ? `<option value="">${todas}</option>` : ''}${opcoes(l, v)}</select>`;
 const regioes = () => [...new Set(todos().map(i => i.r).filter(Boolean))].sort((a, b) => a.localeCompare(b)).map(x => [x, x]);
@@ -106,7 +106,7 @@ const regioes = () => [...new Set(todos().map(i => i.r).filter(Boolean))].sort((
 Object.assign(telas, {
   roleta() {
     const n = Object.values(R.f).filter(Boolean).length;
-    return `<div class="dupla"><div>${topo('Roleta', '')}${roda()}</div><div><label class="campo">O que sortear${sel('m', MODOS.map((m, i) => [i, m[0]]), R.m, '', 'Modo')}</label>
+    return `<div class="dupla"><div>${topo('Roleta', '')}${roda()}</div><div class="lado"><label class="campo">O que sortear${sel('m', MODOS.map((m, i) => [i, m[0]]), R.m, '', 'Modo')}</label>
       <details class="filtros" ${R.aberto || n ? 'open' : ''}><summary>Filtros${n ? ` (${n})` : ''}</summary><div class="dois">${sel('f.a', AR.map(a => [a, a]), R.f.a, 'Todas as áreas', 'Área')}${sel('f.l', NV.map((x, i) => [i + 1, x]), R.f.l, 'Todos os níveis', 'Nível')}${sel('f.min', [10, 20, 30, 45, 60].map(x => [x, `até ${x} min`]), R.f.min, 'Qualquer tempo', 'Tempo')}${sel('f.r', regioes(), R.f.r, 'Todas as regiões', 'Região')}${sel('f.n', [['novo', 'Só inéditas'], ['feito', 'Só já exploradas']], R.f.n, 'Inéditas e exploradas', 'Exploração')}${sel('rep', [[0, 'Pode repetir'], [3, 'Evitar as últimas 3'], [5, 'Evitar as últimas 5'], [10, 'Evitar as últimas 10']], S.rep, '', 'Repetição')}</div></details>
       <div id="resultado" aria-live="polite">${resultado()}</div></div></div>`;
   },
@@ -169,11 +169,19 @@ Object.assign(acoes, {
   girar() {
     if (R.girando) return;
     escolher(); salvar();
-    const parado = matchMedia('(prefers-reduced-motion:reduce)').matches, alvo = R.res?.l ? florDe(R.res.l[0].a) : Math.floor(Math.random() * 8);
     if (R.msg) { $('#resultado').innerHTML = resultado(); return; }
-    const atual = ((R.giro % 360) + 360) % 360; R.giro += 360 * 4 + ((360 - alvo * 45 - atual) % 360 + 360) % 360 + Math.round(Math.random() * 24 - 12);
-    R.girando = true; $('#resultado').innerHTML = ''; $('[data-a=girar]').disabled = true; $('#disco').style.transform = `rotate(${R.giro}deg)`;
-    setTimeout(() => { R.girando = false; const c = $('#resultado'); if (!c) return; c.innerHTML = resultado(); $('[data-a=girar]').disabled = false; if (innerWidth < 900) c.scrollIntoView({ behavior: parado ? 'auto' : 'smooth', block: 'nearest' }); }, parado ? 0 : 2700);
+    const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, alvo = R.res.l ? florDe(R.res.l[0].a) : Math.floor(Math.random() * 8);
+    const de = R.giro, atual = ((de % 360) + 360) % 360, tempo = calmo ? 1200 : 2800;
+    R.giro += 360 * (calmo ? 1 : 4) + ((360 - alvo * 45 - atual) % 360 + 360) % 360 + Math.round(Math.random() * 24 - 12);
+    R.girando = true; $('#resultado').innerHTML = '';
+    const b = $('[data-a=girar]'), d = $('#disco'); b.disabled = true; b.textContent = '...';
+    d.style.transform = `rotate(${R.giro}deg)`;
+    d.animate?.([{ transform: `rotate(${de}deg)` }, { transform: `rotate(${R.giro}deg)` }], { duration: tempo, easing: 'cubic-bezier(.15,.75,.15,1)' });
+    setTimeout(() => {
+      R.girando = false; const c = $('#resultado'), bt = $('[data-a=girar]'); if (!c) return;
+      c.innerHTML = resultado(); bt.disabled = false; bt.textContent = 'Girar';
+      c.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'nearest' });
+    }, tempo + 50);
   },
   pista(d) { PISTAS[d.x] = (PISTAS[d.x] || 0) + 1; desenhar(); },
   solucao(d) { SOLUCAO[d.x] = 1; desenhar(); },

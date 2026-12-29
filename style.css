@@ -197,9 +197,11 @@ body:has(#cronometro:not([hidden])) #aviso{bottom:calc(154px + env(safe-area-ins
 .desc:hover strong{text-decoration:underline;text-decoration-color:var(--rosa2);text-underline-offset:4px}
 .sec .desc:only-child,.desc:first-child{border-top-color:transparent}
 .pergunta{font:400 2rem/1.15 Allura,var(--serif);color:var(--oliva);margin:14px 0;text-wrap:balance}
-.roda{position:relative;width:min(100%,340px);margin:0 auto 26px}
+.roda{position:relative;overflow:hidden;width:min(100%,340px);margin:0 auto 26px}
 .roda circle{stroke:var(--fio);stroke-width:.7}
-.roda #disco{transition:transform 2.6s cubic-bezier(.15,.75,.15,1)}
+.roda #disco{will-change:transform}.roda .aro{position:absolute;inset:0;pointer-events:none}
+#resultado{scroll-margin:16px 0 96px}#resultado .descs{grid-template-columns:1fr}#resultado .desc:nth-child(n+2){border-top-color:var(--linha)}
+@media(max-width:899px){.lado{display:flex;flex-direction:column}#resultado{order:-1}#resultado:not(:empty){margin-bottom:26px}}
 .roda .seta{fill:var(--oliva);stroke:none}
 .roda .bt{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;font:400 1.35rem var(--serif);padding:0;opacity:1}
 .filtros{margin:12px 0 20px}.filtros summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--fio);text-underline-offset:4px}

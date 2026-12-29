@@ -9,6 +9,6 @@
     }
   } catch (e) { console.error(e); $('#tela').innerHTML = '<h1>Não consegui abrir seus dados</h1><p>Feche outras abas do app e tente de novo. Em janela anônima, o navegador pode bloquear o armazenamento.</p>'; return; }
   desenhar();
-  ['124px Allura', '40px Playfair', 'italic 38px Playfair', '28px Outfit'].forEach(f => document.fonts?.load(f));
+  ['124px Allura', '40px Playfair', 'italic 38px Playfair', '28px Outfit'].forEach(f => document.fonts?.load(f).catch(() => {}));
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(console.error);
 })();
